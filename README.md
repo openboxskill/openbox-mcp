@@ -1,8 +1,8 @@
-# OpenBox MCP: China Futures & Options Data
+# OpenBox MCP: China Futures, Options & A-Share Data
 
 [中文说明](#中文说明)
 
-A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE, DCE, CZCE, GFEX, CFFEX). Connect it to Claude, Cursor, Cherry Studio or any MCP client and ask in plain language: how rich is silver implied volatility right now, where are the gamma walls on soybean meal, which options saw unusual flow today.
+A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE, DCE, CZCE, GFEX, CFFEX) and **A-share stocks, broad indices and ETFs**. Connect it to Claude, Cursor, Cherry Studio or any MCP client and ask in plain language: how rich is silver implied volatility right now, where are the gamma walls on soybean meal, what is the IF futures basis versus CSI 300, which stocks hit limit-up today.
 
 - **Endpoint:** `https://api.openboxskill.cn/mcp` (Streamable HTTP)
 - **Auth:** `Authorization: Bearer obk_...` personal token
@@ -41,7 +41,7 @@ claude mcp add --transport http openbox https://api.openboxskill.cn/mcp \
 
 **Cursor / Cherry Studio / others:** add a Streamable HTTP server with the same URL and `Authorization` header.
 
-## Tools (33)
+## Tools (51)
 
 | Area | Tools |
 | --- | --- |
@@ -53,10 +53,13 @@ claude mcp add --transport http openbox https://api.openboxskill.cn/mcp \
 | Signals and recap | `openbox_rt_setup` (cross-market radar), `openbox_rt_mtf` (multi-timeframe state), `openbox_rt_recap` (one-call market recap) |
 | Strategy and risk | `openbox_rt_strategy` (multi-leg cost, greeks, payoff, scenarios, margin, fees, limit-move stress), `openbox_rt_risk` (portfolio risk across underlyings), `openbox_rt_strategy_replay` (replay on daily closes) |
 | Data status | `openbox_rt_datahealth` (freshness of each data feed) |
+| A-share stocks | `openbox_stock_search` (code/name/industry lookup), `openbox_stock_quotes` (latest quotes, up to 200 codes), `openbox_stock_bars` (daily qfq/hfq/none), `openbox_stock_intraday` (minute path), `openbox_stock_fundamentals` (quarterly + earnings forecast), `openbox_stock_sectors` (industry/concept membership) |
+| A-share market picture | `openbox_stock_breadth` (advance/decline), `openbox_stock_limit_pool` (limit-up/down pools with streak counts), `openbox_stock_hot_tags` (limit-up, streak, volume-surge tags), `openbox_stock_sector_observer` (industry/concept boards: list, detail, events) |
+| Indices and ETFs | `openbox_index_catalog`, `openbox_index_quotes` (verified CSI/CNI realtime), `openbox_index_daily`, `openbox_index_basis` (IF/IH/IC/IM basis vs spot, annualized, calendar spreads), `openbox_etf_catalog`, `openbox_etf_snapshot`, `openbox_etf_daily`, `openbox_etf_relations` |
 
 All tools are read-only: they query and calculate, and none can place orders.
 
-Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each response carries freshness fields (`stale`, `asof`); check them before relying on a value outside trading hours.
+Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%), while `chg_pct`/`basis_pct` on stocks and indices are percents (`1.5` = +1.5%). Stock quote `volume` is in shares and `amount` in yuan; daily-bar `volume` is in lots (100 shares). Each response carries freshness fields (`stale`, `asof`, `status`); check them before relying on a value outside trading hours.
 
 ## Example prompts
 
@@ -66,6 +69,9 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each resp
 - "Replay a short strangle on methanol 2701 over the last month."
 - "Buy one ag2701 10000 call and sell one 11000 call: cost, greeks and max loss?"
 - "Which underlyings have IV percentile above 80 and positive carry?"
+- "What is the IF main-contract basis versus CSI 300, annualized?"
+- "Which stocks are in today's limit-up pool, and how many consecutive boards?"
+- "Get Kweichow Moutai's latest quote, daily bars and fundamentals."
 
 ## Notes
 
@@ -77,7 +83,7 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each resp
 
 ## 中文说明
 
-开合（OpenBox）提供的托管 MCP 服务，覆盖**国内期货和期货期权、股指期权**（上期所、能源中心、大商所、郑商所、广期所、中金所）。接入 Claude、Cursor、Cherry Studio 等客户端后，可以直接用中文问：白银隐波现在什么分位、豆粕期权的 Gamma 墙在哪、今天哪些期权出了大单。
+开合（OpenBox）提供的托管 MCP 服务，覆盖**国内期货和期货期权、股指期权**（上期所、能源中心、大商所、郑商所、广期所、中金所）以及 **A 股股票、宽基指数和 ETF**。接入 Claude、Cursor、Cherry Studio 等客户端后，可以直接用中文问：白银隐波现在什么分位、豆粕期权的 Gamma 墙在哪、IF 对沪深300 的基差多少、今天涨停池里哪些票连板最多。
 
 - 地址：`https://api.openboxskill.cn/mcp`（Streamable HTTP）
 - 鉴权：请求头 `Authorization: Bearer obk_...`
@@ -85,6 +91,6 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each resp
 - 申请 token：登录 https://www.openboxskill.com（邮箱验证码），在「我的 → API 密钥」里签发，明文只显示一次
 - 详细教程：https://www.openboxskill.com/guide/mcp/
 
-工具共 33 个，全部只读：实时报价和 K 线、外盘参考价、期权链与希腊值、平值隐波与分位、25Delta 偏度、期限结构、实际波动率、按条件筛品种、GEX、期权大单和异动、会员持仓排名、仓单、财经快讯、事件统计、到期日历、多周期状态、机会雷达、盘面复盘、多腿组合测算、持仓风险和策略回放。比率字段一律是小数（0.372 = 37.2%）。
+工具共 51 个，全部只读：实时报价和 K 线、外盘参考价、期权链与希腊值、平值隐波与分位、25Delta 偏度、期限结构、实际波动率、按条件筛品种、GEX、期权大单和异动、会员持仓排名、仓单、财经快讯、事件统计、到期日历、多周期状态、机会雷达、盘面复盘、多腿组合测算、持仓风险和策略回放；A 股部分有股票搜索、行情、日 K、分时、财报和业绩预告、行业概念、涨跌家数、涨停池、热门标记、板块观察、宽基指数行情和日 K、股指期货基差、ETF 目录/快照/日 K/关联。期货期权的比率字段是小数（0.372 = 37.2%），股票指数的 chg_pct、basis_pct 是百分数（1.5 = +1.5%）；股票行情 volume 是股、日 K volume 是手，金额都是元。
 
 数据仅供研究参考，不构成投资建议。
