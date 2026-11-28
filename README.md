@@ -7,6 +7,7 @@ A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE
 - **Endpoint:** `https://api.openboxskill.cn/mcp` (Streamable HTTP)
 - **Auth:** `Authorization: Bearer obk_...` personal token
 - **Free quota:** 3,000 calls per day per account (members 10,000)
+- **Billing:** every request counts as 1 call, and all tools cost the same. Connection handshakes and tool-list requests also count as 1 each. Per-tool usage for today is shown under Profile → API & MCP
 - **Website / docs:** https://www.openboxskill.com/guide/mcp/
 
 ## Get a token
@@ -88,6 +89,7 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%), while `ch
 - 地址：`https://api.openboxskill.cn/mcp`（Streamable HTTP）
 - 鉴权：请求头 `Authorization: Bearer obk_...`
 - 免费额度：每个账号每天 3000 次（会员 1 万次），多个 token 共用
+- 计费：每次请求计 1 次，所有工具同价；连接握手、获取工具列表也各计 1 次。个人中心 → API 与 MCP 可看今日按工具的用量明细
 - 申请 token：登录 https://www.openboxskill.com（邮箱验证码），在「我的 → API 密钥」里签发，明文只显示一次
 - 详细教程：https://www.openboxskill.com/guide/mcp/
 
