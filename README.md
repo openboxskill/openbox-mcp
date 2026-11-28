@@ -6,7 +6,7 @@ A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE
 
 - **Endpoint:** `https://api.openboxskill.cn/mcp` (Streamable HTTP)
 - **Auth:** `Authorization: Bearer obk_...` personal token
-- **Free quota:** 1,000 calls per day per token
+- **Free quota:** 3,000 calls per day per account (members 10,000)
 - **Website / docs:** https://www.openboxskill.com/guide/mcp/
 
 ## Get a token
@@ -41,18 +41,20 @@ claude mcp add --transport http openbox https://api.openboxskill.cn/mcp \
 
 **Cursor / Cherry Studio / others:** add a Streamable HTTP server with the same URL and `Authorization` header.
 
-## Tools (27)
+## Tools (33)
 
 | Area | Tools |
 | --- | --- |
-| Field guide | `openbox_agent_guide` (units, definitions, common pitfalls; call it first) |
-| Lookup | `openbox_resolve_subject`, `openbox_market_catalog` |
-| Real-time quotes and candles | `openbox_rt_quotes`, `openbox_rt_klines` (1m/5m/15m/1h/daily), `openbox_rt_foreign_quotes` (delayed LME/COMEX/CME references) |
-| Option chains and volatility | `openbox_rt_option_chain` (IV and Black-76 greeks), `openbox_rt_vol` (ATM IV, 25-delta skew, IV percentile and rank, term slope, realized vol), `openbox_rt_vol_intraday`, `openbox_option_chain`, `openbox_option_analytics`, `openbox_option_history`, `openbox_atm_vol_window`, `openbox_skew_divergence` |
-| Gamma exposure | `openbox_option_gex`, `openbox_option_gex_image` (SVG) |
-| Flow and positioning | `openbox_rt_flow`, `openbox_rt_alerts`, `openbox_option_flow`, `openbox_option_oi_change`, `openbox_seat_rankings` (exchange member position rankings) |
-| Fundamentals and news | `openbox_rt_warehouse` (warehouse receipts), `openbox_rt_news` (7x24 news flash), `openbox_rt_event_stats` (historical base rates after daily events) |
-| Analysis | `openbox_rt_setup` (cross-market radar), `openbox_rt_mtf` (multi-timeframe state), `openbox_rt_strategy_replay` (replay multi-leg option strategies on daily closes) |
+| Field guide and lookup | `openbox_agent_guide` (units, definitions, common pitfalls; call it first), `openbox_resolve_subject`, `openbox_market_catalog` |
+| Real-time quotes and candles | `openbox_rt_quotes`, `openbox_rt_klines` (1m/5m/15m/1h/daily), `openbox_rt_option_chain` (IV and Black-76 greeks), `openbox_option_chain`, `openbox_rt_foreign_quotes` (delayed LME/COMEX/CME references) |
+| Volatility | `openbox_rt_vol` (ATM IV, 25-delta skew, IV percentile and rank, term slope, realized vol), `openbox_rt_vol_intraday`, `openbox_rt_screen` (screen underlyings by vol conditions), `openbox_option_analytics`, `openbox_option_history`, `openbox_atm_vol_window`, `openbox_skew_divergence` |
+| Gamma exposure, flow and positioning | `openbox_option_gex`, `openbox_option_gex_image` (SVG), `openbox_option_oi_change`, `openbox_seat_rankings` (exchange member position rankings), `openbox_rt_flow`, `openbox_option_flow`, `openbox_rt_alerts` |
+| Fundamentals, news and calendar | `openbox_rt_warehouse` (warehouse receipts), `openbox_rt_news` (7x24 news flash), `openbox_rt_event_stats` (historical base rates after daily events), `openbox_rt_calendar` (option expiries, futures last trading days) |
+| Signals and recap | `openbox_rt_setup` (cross-market radar), `openbox_rt_mtf` (multi-timeframe state), `openbox_rt_recap` (one-call market recap) |
+| Strategy and risk | `openbox_rt_strategy` (multi-leg cost, greeks, payoff, scenarios, margin, fees, limit-move stress), `openbox_rt_risk` (portfolio risk across underlyings), `openbox_rt_strategy_replay` (replay on daily closes) |
+| Data status | `openbox_rt_datahealth` (freshness of each data feed) |
+
+All tools are read-only: they query and calculate, and none can place orders.
 
 Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each response carries freshness fields (`stale`, `asof`); check them before relying on a value outside trading hours.
 
@@ -62,6 +64,8 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each resp
 - "Show the soybean meal (M) option chain for the 2701 expiry with greeks."
 - "Which underlyings have the largest option block trades today?"
 - "Replay a short strangle on methanol 2701 over the last month."
+- "Buy one ag2701 10000 call and sell one 11000 call: cost, greeks and max loss?"
+- "Which underlyings have IV percentile above 80 and positive carry?"
 
 ## Notes
 
@@ -77,10 +81,10 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%). Each resp
 
 - 地址：`https://api.openboxskill.cn/mcp`（Streamable HTTP）
 - 鉴权：请求头 `Authorization: Bearer obk_...`
-- 免费额度：每个 token 每天 1000 次
+- 免费额度：每个账号每天 3000 次（会员 1 万次），多个 token 共用
 - 申请 token：登录 https://www.openboxskill.com（邮箱验证码），在「我的 → API 密钥」里签发，明文只显示一次
 - 详细教程：https://www.openboxskill.com/guide/mcp/
 
-工具共 27 个：实时报价和 K 线、期权链与希腊值、平值隐波与分位、25Delta 偏度、期限结构、实际波动率、GEX、期权大单和异动、会员持仓排名、仓单、财经快讯、事件统计、多周期状态、机会雷达和多腿策略回放。比率字段一律是小数（0.372 = 37.2%）。
+工具共 33 个，全部只读：实时报价和 K 线、外盘参考价、期权链与希腊值、平值隐波与分位、25Delta 偏度、期限结构、实际波动率、按条件筛品种、GEX、期权大单和异动、会员持仓排名、仓单、财经快讯、事件统计、到期日历、多周期状态、机会雷达、盘面复盘、多腿组合测算、持仓风险和策略回放。比率字段一律是小数（0.372 = 37.2%）。
 
 数据仅供研究参考，不构成投资建议。
