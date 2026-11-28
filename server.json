@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.openboxskill/openbox",
+  "title": "OpenBox China Futures & Options",
+  "description": "China futures and options data: real-time quotes, option chains, IV, skew, GEX, flow and alerts.",
+  "repository": {
+    "url": "https://github.com/openboxskill/openbox-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.openboxskill.com/guide/mcp/",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.openboxskill.cn/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token, e.g. 'Bearer obk_...'. Free: sign in at www.openboxskill.com, Profile > API keys.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
