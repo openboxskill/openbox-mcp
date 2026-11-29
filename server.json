@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.openboxskill/openbox",
   "title": "OpenBox China Futures, Options & A-Shares",
-  "description": "China futures, options and A-share data: real-time quotes, option chains, IV, skew, GEX, flow and alerts, plus stock/index/ETF quotes, daily bars, limit-up pools and index futures basis.",
+  "description": "China futures, options & A-share data: quotes, option chains, IV, GEX, flow. Free tier + members.",
   "repository": {
     "url": "https://github.com/openboxskill/openbox-mcp",
     "source": "github"
   },
   "websiteUrl": "https://www.openboxskill.com/guide/mcp/",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "remotes": [
     {
       "type": "streamable-http",

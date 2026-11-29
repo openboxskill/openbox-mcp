@@ -7,6 +7,7 @@ A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE
 - **Endpoint:** `https://api.openboxskill.cn/mcp` (Streamable HTTP)
 - **Auth:** `Authorization: Bearer obk_...` personal token
 - **Free quota:** 3,000 calls per day per account (members 10,000)
+- **Membership tools:** 19 of the 51 tools require an active membership: `openbox_option_analytics`, `openbox_option_history`, `openbox_option_gex`, `openbox_option_gex_image`, `openbox_seat_rankings`, `openbox_option_flow`, `openbox_atm_vol_window`, `openbox_skew_divergence`, `openbox_option_oi_change`, `openbox_rt_vol`, `openbox_rt_vol_intraday`, `openbox_rt_mtf`, `openbox_rt_strategy_replay`, `openbox_rt_flow`, `openbox_rt_alerts`, `openbox_rt_strategy`, `openbox_rt_risk`, `openbox_rt_screen`, `openbox_rt_recap`. A free token gets HTTP 403 `member_required` for these. Plans: https://www.openboxskill.com/pricing
 - **Billing:** every request counts as 1 call, and all tools cost the same. Connection handshakes and tool-list requests also count as 1 each. Per-tool usage for today is shown under Profile → API & MCP
 - **Website / docs:** https://www.openboxskill.com/guide/mcp/
 
@@ -66,18 +67,18 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%), while `ch
 
 - "What is the silver (AG) near-month ATM IV and its one-year percentile?"
 - "Show the soybean meal (M) option chain for the 2701 expiry with greeks."
-- "Which underlyings have the largest option block trades today?"
-- "Replay a short strangle on methanol 2701 over the last month."
-- "Buy one ag2701 10000 call and sell one 11000 call: cost, greeks and max loss?"
-- "Which underlyings have IV percentile above 80 and positive carry?"
+- "Which underlyings have the largest option block trades today?" *(membership)*
+- "Replay a short strangle on methanol 2701 over the last month." *(membership)*
+- "Buy one ag2701 10000 call and sell one 11000 call: cost, greeks and max loss?" *(membership)*
+- "Which underlyings have IV percentile above 80 and positive carry?" *(membership)*
 - "What is the IF main-contract basis versus CSI 300, annualized?"
 - "Which stocks are in today's limit-up pool, and how many consecutive boards?"
 - "Get Kweichow Moutai's latest quote, daily bars and fundamentals."
 
 ## Notes
 
-- Data is for research and reference only and is not investment advice.
-- This repository contains documentation and registry metadata only. The server is hosted; there is nothing to install.
+- Data is provided for research and reference only. It is not investment advice and makes no promise of returns. Signals and statistics describe what happened in the past and do not predict future prices.
+- This is a hosted, commercial service. The server source code is not open source; this repository contains only documentation and registry metadata, and the MIT license applies to those files only. There is nothing to install.
 - Issues and feature requests: open a GitHub issue.
 
 ---
@@ -89,10 +90,13 @@ Ratios such as IV and skew are returned as decimals (`0.372` = 37.2%), while `ch
 - 地址：`https://api.openboxskill.cn/mcp`（Streamable HTTP）
 - 鉴权：请求头 `Authorization: Bearer obk_...`
 - 免费额度：每个账号每天 3000 次（会员 1 万次），多个 token 共用
+- 会员工具：51 个工具里有 19 个需要会员（名单见上方 Membership tools），免费 token 调用会返回 403 `member_required`；开通见 https://www.openboxskill.com/pricing
 - 计费：每次请求计 1 次，所有工具同价；连接握手、获取工具列表也各计 1 次。个人中心 → API 与 MCP 可看今日按工具的用量明细
 - 申请 token：登录 https://www.openboxskill.com（邮箱验证码），在「我的 → API 密钥」里签发，明文只显示一次
 - 详细教程：https://www.openboxskill.com/guide/mcp/
 
 工具共 51 个，全部只读：实时报价和 K 线、外盘参考价、期权链与希腊值、平值隐波与分位、25Delta 偏度、期限结构、实际波动率、按条件筛品种、GEX、期权大单和异动、会员持仓排名、仓单、财经快讯、事件统计、到期日历、多周期状态、机会雷达、盘面复盘、多腿组合测算、持仓风险和策略回放；A 股部分有股票搜索、行情、日 K、分时、财报和业绩预告、行业概念、涨跌家数、涨停池、热门标记、板块观察、宽基指数行情和日 K、股指期货基差、ETF 目录/快照/日 K/关联。期货期权的比率字段是小数（0.372 = 37.2%），股票指数的 chg_pct、basis_pct 是百分数（1.5 = +1.5%）；股票行情 volume 是股、日 K volume 是手，金额都是元。
 
-数据仅供研究参考，不构成投资建议。
+本服务为托管的商业服务，服务端代码不开源；本仓库只有说明文档和登记信息，MIT 许可只适用于这些文件。
+
+数据仅供研究参考，不构成投资建议，不承诺任何收益。信号和统计描述的是过去发生的情况，不预示未来价格。
