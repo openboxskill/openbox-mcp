@@ -6,7 +6,7 @@ A hosted MCP server for **China futures and exchange-listed options** (SHFE, INE
 
 - **Endpoint:** `https://api.openboxskill.cn/mcp` (Streamable HTTP)
 - **Auth:** `Authorization: Bearer obk_...` personal token
-- **Quota:** free accounts 3,000 billing units per day; members 100,000 units per 30-day period (at most 20,000 per day); the 7-day trial has 20,000 units in total. Shared by all tokens of an account
+- **Quota:** free accounts 1,000 billing units per day; members at most 100,000 units in any 30 consecutive days (at most 20,000 per day; rolling window, renewals do not reset it); the 7-day trial at most 20,000 units in any 7 days. Shared by all tokens of an account
 - **Membership tools:** 28 of the 66 tools require an active membership: `openbox_option_analytics`, `openbox_option_history`, `openbox_option_gex`, `openbox_option_gex_image`, `openbox_seat_rankings`, `openbox_option_flow`, `openbox_atm_vol_window`, `openbox_skew_divergence`, `openbox_option_oi_change`, `openbox_rt_vol`, `openbox_rt_vol_intraday`, `openbox_rt_mtf`, `openbox_rt_strategy_replay`, `openbox_rt_flow`, `openbox_rt_alerts`, `openbox_rt_strategy`, `openbox_rt_risk`, `openbox_rt_screen`, `openbox_rt_recap`, `openbox_rt_chain`, `openbox_rt_margin`, `openbox_rt_spread`, `openbox_rt_relations`, `openbox_rt_factors`, `openbox_rt_connectedness`, `openbox_rt_datahealth`, `openbox_stock_institution`, `openbox_macro_event`. A free token gets HTTP 403 `member_required` for these; `openbox_brief` is free for `kind=today`, `stock_market`, `stock` and `sector`, and membership for the other kinds. Every tool carries `_meta.requiredTier` in `tools/list`. Plans: https://www.openboxskill.com/pricing
 - **Billing:** most successful tool calls cost 1 billing unit; heavy tools cost 2/3/5 units as shown in each tool's `_meta.cost` (5: `openbox_option_chain`, `openbox_rt_option_chain`, `openbox_rt_klines`, `openbox_rt_vol_intraday`; 3: `openbox_rt_screen`; 2: `openbox_option_gex`, `openbox_rt_vol`, `openbox_rt_warehouse`). Failed calls are refunded. Handshakes, `tools/list`, prompts, the field guide (`openbox_agent_guide`), `openbox_account_status` and member-only `openbox_rt_datahealth` are not billed. `openbox_account_status` returns today's usage and remaining quota; per-tool usage is also shown under Profile → API & MCP
 - **Rate protection:** 120 requests per minute per account and at most 20 tool calls per JSON-RPC batch (HTTP 429 with `Retry-After`; this does not consume daily quota)
@@ -96,7 +96,7 @@ Errors inside tool results use one shape: `{"error": {"code", "message", "status
 
 - 地址：`https://api.openboxskill.cn/mcp`（Streamable HTTP）
 - 鉴权：请求头 `Authorization: Bearer obk_...`
-- 额度：免费账号每天 3000 计费单位；会员每 30 天一期共 10 万单位（单日最多 2 万）；7 天试用共 2 万单位；多个 token 共用
+- 额度：免费账号每天 1000 计费单位；会员任意连续 30 天最多 10 万单位（单日最多 2 万，滚动计算，续费不清零）；7 天试用任意 7 天最多 2 万单位；多个 token 共用
 - 会员工具：66 个工具里有 28 个需要会员（名单见上方 Membership tools），免费 token 调用会返回 403 `member_required`；`openbox_brief` 的今日概览、A 股盘面、个股研判、A 股板块免费，其余问题需要会员；开通见 https://www.openboxskill.com/pricing
 - 计费：多数工具每次成功调用计 1 个计费单位，重工具按 tools/list 的 `_meta.cost` 计 2/3/5 单位（5：期权链/rt期权链/rt K线/rt分钟隐波；3：rt筛选；2：GEX/rt波动率/rt仓单），失败调用退回；连接握手、获取工具列表、读口径手册、查账户状态（`openbox_account_status`）和会员专用的 `openbox_rt_datahealth` 不计。个人中心 → API 与 MCP 可看今日按工具的单位和调用次数
 - 频率保护：每个账号每分钟 120 次请求、每批最多 20 个工具调用，超了返回 429，不扣每日额度
